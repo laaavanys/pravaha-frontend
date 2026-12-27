@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Search, Eye, TrendingUp, TrendingDown, Code2, GitBranch, Star, Users } from 'lucide-react';
 import { PageHeader, StatCard, SupportStatusBadge, Avatar, Modal, Tabs } from '../../components/UI';
 import { students, semesters } from '../../data/mockData';
+import { AppIcon } from '../../components/AppIcon';
 
 const myStudents = students;
 
@@ -36,7 +37,7 @@ function StudentDetailModal({ student, onClose }: { student: typeof students[0];
               { label: 'Overall Score', value: `${student.overallScore}%`, color: '#4f46e5' },
               { label: 'Assignment Completion', value: `${student.assignmentCompletion}%`, color: '#10b981' },
               { label: 'Coding Activity', value: `${student.codingActivity}%`, color: '#f59e0b' },
-              { label: 'Current Streak', value: `🔥 ${student.streak} days`, color: '#f59e0b' },
+              { label: 'Current Streak', value: `${student.streak} days`, color: '#f59e0b' },
               { label: 'XP', value: student.xp.toLocaleString(), color: '#818cf8' },
               { label: 'Leaderboard Rank', value: `#${student.leaderboardRank}`, color: '#10b981' },
             ].map(item => (
@@ -95,13 +96,13 @@ function StudentDetailModal({ student, onClose }: { student: typeof students[0];
         {activeTab === 'Gamification' && (
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
             {[
-              { label: 'Level', value: student.level, icon: '⚡' },
-              { label: 'XP', value: student.xp.toLocaleString(), icon: '🎯' },
-              { label: 'Streak', value: `${student.streak} days`, icon: '🔥' },
-              { label: 'Dept Rank', value: `#${student.leaderboardRank}`, icon: '🏆' },
+              { label: 'Level', value: student.level, icon: 'zap' as const, color: '#818cf8' },
+              { label: 'XP', value: student.xp.toLocaleString(), icon: 'target' as const, color: '#4f46e5' },
+              { label: 'Streak', value: `${student.streak} days`, icon: 'flame' as const, color: '#f59e0b' },
+              { label: 'Dept Rank', value: `#${student.leaderboardRank}`, icon: 'trophy' as const, color: '#10b981' },
             ].map(item => (
               <div key={item.label} style={{ padding: '16px', borderRadius: 10, background: 'var(--bg-surface-elevated)', textAlign: 'center' }}>
-                <div style={{ fontSize: 28 }}>{item.icon}</div>
+                <AppIcon name={item.icon} size={22} color={item.color} />
                 <div style={{ fontSize: 20, fontWeight: 800, marginTop: 4 }}>{item.value}</div>
                 <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>{item.label}</div>
               </div>
@@ -152,7 +153,7 @@ export default function FacultyStudents() {
       {/* At-risk alert */}
       {needSupport.length > 0 && (
         <div style={{ padding: '12px 16px', borderRadius: 10, background: 'rgba(239,68,68,0.08)', border: '1px solid rgba(239,68,68,0.2)', marginBottom: 20 }}>
-          <div style={{ fontWeight: 600, fontSize: 13, color: '#ef4444', marginBottom: 6 }}>⚠️ Students Needing Immediate Attention</div>
+          <div style={{ fontWeight: 600, fontSize: 13, color: '#ef4444', marginBottom: 6 }}><AppIcon name="warning" /> Students Needing Immediate Attention</div>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
             {needSupport.map(s => (
               <div key={s.id} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '6px 12px', borderRadius: 8, background: 'rgba(239,68,68,0.1)', cursor: 'pointer' }}
@@ -241,7 +242,7 @@ export default function FacultyStudents() {
                     <span style={{ fontSize: 12 }}>{s.engagementScore}%</span>
                   </div>
                 </td>
-                <td><span style={{ color: '#f59e0b', fontWeight: 600 }}>🔥 {s.streak}</span></td>
+                <td><span style={{ color: '#f59e0b', fontWeight: 600 }}><AppIcon name="flame" /> {s.streak}</span></td>
                 <td><SupportStatusBadge status={s.supportStatus} /></td>
                 <td>
                   <button className="btn btn-secondary btn-sm" onClick={() => setViewing(s)}>

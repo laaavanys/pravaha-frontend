@@ -27,7 +27,7 @@ function FacultyDetailModal({ member, onClose }: { member: typeof faculty[0]; on
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             {member.subjects.map(s => (
               <span key={s} style={{ padding: '4px 12px', borderRadius: 20, fontSize: 12, background: 'rgba(8,145,178,0.1)', color: '#0891b2' }}>
-                📚 {s}
+                {s}
               </span>
             ))}
           </div>

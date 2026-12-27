@@ -245,7 +245,7 @@ export default function AssignmentsPage() {
           : a
         )
       );
-      addToast({ type: 'success', title: 'Assignment submitted!', message: `${submitting.title} submitted successfully.` });
+      addToast({ type: 'success', title: 'Assignment submitted', message: `${submitting.title} submitted successfully.` });
       setSubmitting(null);
     }
   };

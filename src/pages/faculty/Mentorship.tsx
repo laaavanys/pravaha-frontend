@@ -3,6 +3,7 @@ import { Calendar, Mail, Video, Plus, Check, Clock, Users } from 'lucide-react';
 import { PageHeader, StatCard, Tabs, Avatar, Modal, EmptyState } from '../../components/UI';
 import { mentors, mentoringSessions, students } from '../../data/mockData';
 import { useToastStore } from '../../store';
+import { AppIcon } from '../../components/AppIcon';
 
 const myStudents = students;
 const me = mentors[0];
@@ -71,7 +72,7 @@ export default function FacultyMentorship() {
 
   const handleSchedule = () => {
     setScheduling(false);
-    addToast({ type: 'success', title: 'Session scheduled!', message: 'The student has been notified.' });
+    addToast({ type: 'success', title: 'Session scheduled', message: 'The student has been notified.' });
   };
 
   return (
@@ -100,7 +101,7 @@ export default function FacultyMentorship() {
           <div style={{ display: 'grid', gap: 12 }}>
             {upcoming.length > 0 && (
               <div>
-                <div style={{ fontSize: 13, fontWeight: 600, color: '#818cf8', marginBottom: 10 }}>📅 Upcoming Sessions</div>
+                <div style={{ fontSize: 13, fontWeight: 600, color: '#818cf8', marginBottom: 10 }}>Upcoming Sessions</div>
                 {upcoming.map(session => (
                   <div key={session.id} className="card" style={{ padding: 16, marginBottom: 8, border: '1px solid rgba(79,70,229,0.2)', background: 'rgba(79,70,229,0.04)' }}>
                     <div style={{ display: 'flex', gap: 14, alignItems: 'center' }}>
@@ -119,7 +120,7 @@ export default function FacultyMentorship() {
                       </button>
                     </div>
                     {session.notes && <div style={{ marginTop: 10, fontSize: 13, color: 'var(--text-secondary)', padding: '8px 12px', background: 'var(--bg-surface-elevated)', borderRadius: 6 }}>
-                      💬 {session.notes}
+                      <AppIcon name="message" /> {session.notes}
                     </div>}
                   </div>
                 ))}
@@ -188,7 +189,7 @@ export default function FacultyMentorship() {
                 <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                   {me.careerPaths.map(path => (
                     <span key={path} style={{ padding: '6px 14px', borderRadius: 8, fontSize: 13, background: 'var(--bg-surface-elevated)', border: '1px solid var(--border-default)', fontWeight: 500 }}>
-                      🎯 {path}
+                      {path}
                     </span>
                   ))}
                 </div>

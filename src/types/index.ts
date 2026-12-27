@@ -162,7 +162,7 @@ export interface Badge {
   id: string;
   name: string;
   description: string;
-  icon: string;
+  icon: import('../components/AppIcon').IconName;
   color: string;
   unlockedAt?: string;
   unlocked: boolean;

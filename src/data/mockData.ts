@@ -294,40 +294,40 @@ export const mentoringSessions: MentoringSession[] = [
 export const badges: Badge[] = [
   {
     id: 'b1', name: 'First Steps', description: 'Submitted your first assignment',
-    icon: '🎯', color: '#10b981', unlocked: true, unlockedAt: '2021-09-15',
+    icon: 'target', color: '#10b981', unlocked: true, unlockedAt: '2021-09-15',
     xpReward: 50, criteria: 'Submit 1 assignment'
   },
   {
     id: 'b2', name: '7 Day Streak', description: 'Maintained a 7-day learning streak',
-    icon: '🔥', color: '#f59e0b', unlocked: true, unlockedAt: '2024-10-15',
+    icon: 'flame', color: '#f59e0b', unlocked: true, unlockedAt: '2024-10-15',
     xpReward: 100, criteria: 'Maintain 7-day streak'
   },
   {
     id: 'b3', name: 'Assignment Master', description: 'Completed 10 assignments with full marks',
-    icon: '🏆', color: '#6366f1', unlocked: true, unlockedAt: '2024-09-20',
+    icon: 'trophy', color: '#6366f1', unlocked: true, unlockedAt: '2024-09-20',
     xpReward: 200, criteria: 'Complete 10 assignments with 100%'
   },
   {
     id: 'b4', name: 'GitHub Contributor', description: 'Made 100+ GitHub commits',
-    icon: '💻', color: '#0f172a', unlocked: true, unlockedAt: '2024-08-10',
+    icon: 'code', color: '#64748b', unlocked: true, unlockedAt: '2024-08-10',
     xpReward: 150, criteria: '100 GitHub commits'
   },
   {
     id: 'b5', name: 'Coding Consistency', description: 'Solved problems for 21 consecutive days',
-    icon: '⚡', color: '#8b5cf6', unlocked: true, unlockedAt: '2024-10-01',
+    icon: 'zap', color: '#8b5cf6', unlocked: true, unlockedAt: '2024-10-01',
     xpReward: 250, criteria: '21-day coding streak'
   },
   {
     id: 'b6', name: 'Scholar', description: 'Achieved above 90% in a semester',
-    icon: '🎓', color: '#0891b2', unlocked: false, xpReward: 300, criteria: 'Semester score > 90%'
+    icon: 'graduation', color: '#0891b2', unlocked: false, xpReward: 300, criteria: 'Semester score > 90%'
   },
   {
     id: 'b7', name: 'Top 5', description: 'Reached top 5 in department leaderboard',
-    icon: '⭐', color: '#f59e0b', unlocked: false, xpReward: 400, criteria: 'Leaderboard rank ≤ 5'
+    icon: 'star', color: '#f59e0b', unlocked: false, xpReward: 400, criteria: 'Leaderboard rank ≤ 5'
   },
   {
     id: 'b8', name: 'Interview Ready', description: 'Completed 50 Codeforces problems',
-    icon: '🚀', color: '#dc2626', unlocked: false, xpReward: 200, criteria: '50 CF problems solved'
+    icon: 'rocket', color: '#dc2626', unlocked: false, xpReward: 200, criteria: '50 CF problems solved'
   },
 ];
 
@@ -351,7 +351,7 @@ export const xpHistory: XPHistory[] = [
   { date: '2024-10-26', xp: 50, reason: 'Daily streak maintained', type: 'streak' },
   { date: '2024-10-25', xp: 75, reason: 'Codeforces problem solved', type: 'coding' },
   { date: '2024-10-24', xp: 50, reason: 'Daily streak maintained', type: 'streak' },
-  { date: '2024-10-23', xp: 200, reason: 'Assignment reviewed - Full marks!', type: 'assignment' },
+  { date: '2024-10-23', xp: 200, reason: 'Assignment reviewed - Full marks', type: 'assignment' },
   { date: '2024-10-22', xp: 50, reason: 'Daily streak maintained', type: 'streak' },
   { date: '2024-10-21', xp: 150, reason: 'Badge unlocked: Coding Consistency', type: 'badge' },
 ];
@@ -434,8 +434,8 @@ export const notifications: Notification[] = [
   },
   {
     id: 'n3', type: 'achievement', read: false,
-    title: 'Badge Unlocked! 🏆',
-    message: 'You unlocked the "Coding Consistency" badge for a 21-day streak!',
+    title: 'Badge Unlocked',
+    message: 'You unlocked the "Coding Consistency" badge for a 21-day streak.',
     createdAt: '2024-10-26T12:00:00', actionUrl: '/student/gamification'
   },
   {

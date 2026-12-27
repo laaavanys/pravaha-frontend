@@ -15,6 +15,7 @@ import {
   students, assignments, semesters, badges, leaderboard,
   weeklyActivityData, semesterTrend, codingActivityData
 } from '../../data/mockData';
+import { AppIcon } from '../../components/AppIcon';
 
 const student = students[0]; // Lavanya
 
@@ -106,13 +107,13 @@ export default function StudentDashboard() {
         <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
           <div>
             <h1 style={{ fontSize: 24, fontWeight: 800, marginBottom: 4, letterSpacing: '-0.5px' }}>
-              {greeting}, {firstName} 👋
+              {greeting}, {firstName}
             </h1>
             <p style={{ color: 'var(--text-secondary)', fontSize: 14, margin: 0 }}>
               Here's your progress overview for this week.
               {overdueCount > 0 && (
                 <span style={{ color: '#ef4444', fontWeight: 600, marginLeft: 6 }}>
-                  ⚠️ {overdueCount} overdue assignment{overdueCount > 1 ? 's' : ''}
+                  <AppIcon name="warning" /> {overdueCount} overdue assignment{overdueCount > 1 ? 's' : ''}
                 </span>
               )}
             </p>
@@ -156,8 +157,8 @@ export default function StudentDashboard() {
           <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 12 }}>
             <div>
               <div style={{ fontSize: 12, color: 'var(--text-muted)', fontWeight: 500, textTransform: 'uppercase', letterSpacing: '0.06em' }}>Current Streak</div>
-              <div style={{ fontSize: 26, fontWeight: 700, color: '#f59e0b', marginTop: 4 }}>🔥 {student.streak} days</div>
-              <div style={{ fontSize: 13, color: 'var(--text-secondary)', marginTop: 2 }}>Keep going! 2 more for a badge.</div>
+              <div style={{ fontSize: 26, fontWeight: 700, color: '#f59e0b', marginTop: 4 }}>{student.streak} days</div>
+              <div style={{ fontSize: 13, color: 'var(--text-secondary)', marginTop: 2 }}>2 more days to the next badge</div>
             </div>
             <div style={{ padding: 10, borderRadius: 10, background: 'rgba(245,158,11,0.1)', color: '#f59e0b' }}>
               <Flame size={18} />
@@ -235,7 +236,7 @@ export default function StudentDashboard() {
               ))}
             </div>
             <p style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 8, fontStyle: 'italic' }}>
-              ℹ️ Activity indicators from external platforms — not direct measures of programming competence.
+              <AppIcon name="info" size={12} /> Activity indicators from external platforms — not direct measures of programming competence.
             </p>
           </ChartCard>
         </div>
@@ -299,7 +300,7 @@ export default function StudentDashboard() {
                     padding: '4px 10px', borderRadius: 20, fontSize: 12,
                     background: badge.color + '18', border: `1px solid ${badge.color}30`, color: badge.color
                   }} title={badge.description}>
-                    {badge.icon} {badge.name}
+                    <AppIcon name={badge.icon} size={12} /> {badge.name}
                   </div>
                 ))}
               </div>

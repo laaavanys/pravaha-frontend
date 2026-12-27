@@ -6,6 +6,7 @@ import {
 } from 'recharts';
 import { PageHeader, StatCard, ChartCard, SupportStatusBadge, Avatar } from '../../components/UI';
 import { students, weeklyActivityData, faculty } from '../../data/mockData';
+import { AppIcon } from '../../components/AppIcon';
 
 const me = faculty[0]; // Dr. Ramesh Kumar
 
@@ -42,7 +43,7 @@ export default function FacultyDashboard() {
   return (
     <div className="page-content animate-fade">
       <PageHeader
-        title={`Welcome back, ${me.name.split(' ').slice(-1)[0]}! 👋`}
+        title={`Welcome back, ${me.name.split(' ').slice(-1)[0]}`}
         subtitle={`${me.designation} · ${me.department} · ${myStudents.length} students assigned`}
       />
 
@@ -121,7 +122,7 @@ export default function FacultyDashboard() {
                         </div>
                       </td>
                       <td>
-                        <span style={{ color: '#f59e0b', fontWeight: 600 }}>🔥 {s.streak}</span>
+                        <span style={{ color: '#f59e0b', fontWeight: 600 }}><AppIcon name="flame" /> {s.streak}</span>
                       </td>
                       <td><SupportStatusBadge status={s.supportStatus} /></td>
                     </tr>

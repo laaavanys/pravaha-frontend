@@ -3,6 +3,7 @@ import { Save, RotateCcw, Settings, Sliders, Zap, Trophy } from 'lucide-react';
 import { PageHeader, Tabs } from '../../components/UI';
 import { systemConfig } from '../../data/mockData';
 import { useToastStore } from '../../store';
+import { AppIcon } from '../../components/AppIcon';
 
 export default function AdminConfiguration() {
   const { addToast } = useToastStore();
@@ -26,7 +27,7 @@ export default function AdminConfiguration() {
 
   const handleSave = () => {
     setHasChanges(false);
-    addToast({ type: 'success', title: 'Configuration saved!', message: 'System settings have been updated.' });
+    addToast({ type: 'success', title: 'Configuration saved', message: 'System settings have been updated.' });
   };
 
   const handleReset = () => {
@@ -79,7 +80,7 @@ export default function AdminConfiguration() {
 
       {hasChanges && (
         <div style={{ padding: '10px 16px', borderRadius: 8, background: 'rgba(245,158,11,0.1)', border: '1px solid rgba(245,158,11,0.25)', fontSize: 13, marginBottom: 20 }}>
-          ⚠️ You have unsaved changes. Click <strong>Save Changes</strong> to apply.
+          <AppIcon name="warning" color="#f59e0b" /> You have unsaved changes. Click <strong>Save Changes</strong> to apply.
         </div>
       )}
 
@@ -123,7 +124,7 @@ export default function AdminConfiguration() {
               min={0} max={100} unit="%"
             />
             <div style={{ marginTop: 16, padding: '12px 14px', borderRadius: 8, background: 'var(--bg-surface-elevated)', fontSize: 13, color: 'var(--text-secondary)' }}>
-              ℹ️ Thresholds are applied daily via platform analytics. Changes take effect from the next analysis run.
+              <AppIcon name="info" /> Thresholds are applied daily via platform analytics. Changes take effect from the next analysis run.
             </div>
           </div>
         )}

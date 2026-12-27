@@ -6,6 +6,7 @@ import {
 } from 'recharts';
 import { PageHeader, StatCard, ChartCard, Tabs, Badge } from '../../components/UI';
 import { semesters, semesterTrend, examResults } from '../../data/mockData';
+import { AppIcon } from '../../components/AppIcon';
 
 const gradeColors: Record<string, string> = {
   'O': '#10b981', 'A+': '#10b981', 'A': '#4f46e5',
@@ -161,7 +162,7 @@ export default function AcademicsPage() {
                           {subject.attendance}%
                         </span>
                         {(subject.attendance || 0) < 75 && (
-                          <span style={{ fontSize: 11, color: '#ef4444' }}>⚠️ Low</span>
+                          <span style={{ fontSize: 11, color: '#ef4444' }}><AppIcon name="warning" size={12} /> Low</span>
                         )}
                       </div>
                     </td>

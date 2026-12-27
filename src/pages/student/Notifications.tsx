@@ -4,16 +4,7 @@ import { PageHeader, Tabs, EmptyState } from '../../components/UI';
 import { notifications as mockNotifications } from '../../data/mockData';
 import { useNotificationStore } from '../../store';
 import type { Notification } from '../../types';
-
-const typeIcon: Record<string, string> = {
-  'assignment-deadline': '📋',
-  'assignment-evaluated': '✅',
-  'achievement': '🏆',
-  'mentor-request': '🤝',
-  'mentor-response': '👨‍🏫',
-  'announcement': '📢',
-  'system': '⚙️',
-};
+import { AppIcon, notificationIcons, defaultNotificationIcon } from '../../components/AppIcon';
 
 const typeLabel: Record<string, string> = {
   'assignment-deadline': 'Assignment Deadline',
@@ -36,7 +27,7 @@ const typeBg: Record<string, string> = {
 };
 
 function NotificationItem({ notification, onMarkRead }: { notification: Notification; onMarkRead: (id: string) => void }) {
-  const icon = typeIcon[notification.type] || '🔔';
+  const icon = notificationIcons[notification.type] ?? defaultNotificationIcon;
   const bg = typeBg[notification.type] || 'transparent';
   const label = typeLabel[notification.type] || 'Notification';
   const timeAgo = (() => {
@@ -62,7 +53,7 @@ function NotificationItem({ notification, onMarkRead }: { notification: Notifica
         border: `1px solid ${notification.read ? 'var(--border-default)' : 'rgba(255,255,255,0.1)'}`,
         display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20,
       }}>
-        {icon}
+        <AppIcon {...icon} size={18} />
       </div>
 
       <div style={{ flex: 1, minWidth: 0 }}>
@@ -161,7 +152,7 @@ export default function NotificationsPage() {
           <EmptyState
             icon={<Bell size={40} />}
             title={`No ${activeTab.toLowerCase()} notifications`}
-            description="You're all caught up!"
+            description="You're all caught up."
           />
         ) : (
           filtered.map(notification => (

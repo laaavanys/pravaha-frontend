@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { Edit2, Save, X, GitBranch, Code2, Clock, Phone, Mail, GraduationCap, MapPin } from 'lucide-react';
+import { Check, Edit2, Save, X, GitBranch, Code2, Clock, Phone, Mail, GraduationCap, MapPin } from 'lucide-react';
 import { PageHeader, Avatar, ProgressRing, Badge } from '../../components/UI';
 import { students, semesters, badges } from '../../data/mockData';
 import { useToastStore } from '../../store';
+import { AppIcon } from '../../components/AppIcon';
 
 const student = students[0];
 
@@ -22,7 +23,7 @@ export default function StudentProfile() {
 
   const handleSave = () => {
     setEditing(false);
-    addToast({ type: 'success', title: 'Profile updated!', message: 'Your profile has been saved successfully.' });
+    addToast({ type: 'success', title: 'Profile updated', message: 'Your profile has been saved successfully.' });
   };
 
   const Field = ({ label, value, icon, editable, field }: { label: string; value: string; icon: React.ReactNode; editable?: boolean; field?: keyof typeof profile }) => (
@@ -75,7 +76,7 @@ export default function StudentProfile() {
                   background: '#10b981', borderRadius: '50%', width: 20, height: 20,
                   border: '2px solid var(--bg-surface)', display: 'flex', alignItems: 'center', justifyContent: 'center',
                   fontSize: 10, color: '#fff', fontWeight: 700
-                }}>✓</div>
+                }}><Check size={11} strokeWidth={3} /></div>
               </div>
             </div>
             <h2 style={{ fontSize: 18, fontWeight: 700, marginBottom: 3 }}>{student.name}</h2>
@@ -139,7 +140,7 @@ export default function StudentProfile() {
                   border: `1px solid ${b.color}30`, display: 'flex', alignItems: 'center',
                   justifyContent: 'center', fontSize: 20, cursor: 'default'
                 }}>
-                  {b.icon}
+                  <AppIcon name={b.icon} size={18} color={b.color} />
                 </div>
               ))}
             </div>
@@ -206,7 +207,7 @@ export default function StudentProfile() {
               {[
                 { label: 'Total XP', value: student.xp.toLocaleString(), color: '#4f46e5' },
                 { label: 'Current Level', value: student.level, color: '#818cf8' },
-                { label: '🔥 Streak', value: `${student.streak} days`, color: '#f59e0b' },
+                { label: 'Current Streak', value: `${student.streak} days`, color: '#f59e0b' },
                 { label: 'Dept Rank', value: `#${student.leaderboardRank}`, color: '#10b981' },
                 { label: 'Badges Earned', value: `${unlockedBadges.length}/${badges.length}`, color: '#0891b2' },
                 { label: 'Engagement', value: `${student.engagementScore}%`, color: '#8b5cf6' },

@@ -163,7 +163,7 @@ export default function FacultyAssignments() {
     };
     setLocalAssignments(prev => [newAssignment, ...prev]);
     setCreating(false);
-    addToast({ type: 'success', title: 'Assignment created!', message: `"${newAssignment.title}" has been posted.` });
+    addToast({ type: 'success', title: 'Assignment created', message: `"${newAssignment.title}" has been posted.` });
   };
 
   const handleReview = (id: string, marks: number, feedback: string) => {
@@ -171,7 +171,7 @@ export default function FacultyAssignments() {
       prev.map(a => a.id === id ? { ...a, status: 'reviewed' as const, marks, feedback } : a)
     );
     setReviewing(null);
-    addToast({ type: 'success', title: 'Assignment reviewed!', message: `Marks and feedback have been submitted.` });
+    addToast({ type: 'success', title: 'Assignment reviewed', message: `Marks and feedback have been submitted.` });
   };
 
   return (

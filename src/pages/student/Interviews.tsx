@@ -7,6 +7,7 @@ import { PageHeader, Modal, EmptyState, Tabs } from '../../components/UI';
 import { interviewExperiences } from '../../data/mockData';
 import { useToastStore } from '../../store';
 import type { InterviewExperience } from '../../types';
+import { AppIcon, type IconName } from '../../components/AppIcon';
 
 const difficultyConfig = {
   easy: { label: 'Easy', color: '#10b981', bg: 'rgba(16,185,129,0.1)' },
@@ -21,13 +22,13 @@ const typeConfig = {
 };
 
 const outcomeConfig = {
-  selected: { label: '✅ Selected', color: '#10b981' },
-  rejected: { label: '❌ Rejected', color: '#ef4444' },
-  waitlisted: { label: '⏳ Waitlisted', color: '#f59e0b' },
+  selected: { label: 'Selected', color: '#10b981' },
+  rejected: { label: 'Rejected', color: '#ef4444' },
+  waitlisted: { label: 'Waitlisted', color: '#f59e0b' },
 };
 
-const roundTypeIcon: Record<string, string> = {
-  coding: '💻', technical: '🔧', hr: '🤝', aptitude: '🧠', 'case-study': '📊'
+const roundTypeIcon: Record<string, IconName> = {
+  coding: 'code', technical: 'wrench', hr: 'handshake', aptitude: 'brain', 'case-study': 'chart'
 };
 
 function InterviewCard({ exp, onView, onUpvote }: {
@@ -113,7 +114,7 @@ function InterviewCard({ exp, onView, onUpvote }: {
             <ThumbsUp size={13} /> {exp.upvotes}
           </button>
           <button className="btn btn-primary btn-sm" onClick={() => onView(exp)}>
-            Read Full →
+            Read More
           </button>
         </div>
       </div>
@@ -141,13 +142,13 @@ function ExperienceDetailModal({ exp, onClose }: { exp: InterviewExperience; onC
 
         {/* Summary */}
         <div>
-          <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 8, color: 'var(--text-primary)' }}>💬 Interview Summary</div>
+          <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 8, color: 'var(--text-primary)' }}>Interview Summary</div>
           <p style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.7, margin: 0 }}>{exp.summary}</p>
         </div>
 
         {/* Rounds */}
         <div>
-          <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 10 }}>📋 Interview Rounds</div>
+          <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 10 }}>Interview Rounds</div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             {exp.rounds.map((round, i) => (
               <div key={i} style={{
@@ -158,7 +159,7 @@ function ExperienceDetailModal({ exp, onClose }: { exp: InterviewExperience; onC
                   width: 32, height: 32, borderRadius: 8, background: 'var(--bg-surface)',
                   display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16, flexShrink: 0
                 }}>
-                  {roundTypeIcon[round.type]}
+                  <AppIcon name={roundTypeIcon[round.type]} size={16} color="#818cf8" />
                 </div>
                 <div style={{ flex: 1 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
@@ -178,7 +179,7 @@ function ExperienceDetailModal({ exp, onClose }: { exp: InterviewExperience; onC
 
         {/* Tips */}
         <div style={{ padding: '16px 18px', borderRadius: 12, background: 'rgba(79,70,229,0.06)', border: '1px solid rgba(79,70,229,0.15)' }}>
-          <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 10, color: '#818cf8' }}>🚀 Preparation Tips</div>
+          <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 10, color: '#818cf8' }}>Preparation Tips</div>
           <ul style={{ margin: 0, paddingLeft: 20, display: 'flex', flexDirection: 'column', gap: 6 }}>
             {exp.preparationTips.map((tip, i) => (
               <li key={i} style={{ fontSize: 13.5, color: 'var(--text-secondary)', lineHeight: 1.5 }}>{tip}</li>
@@ -217,10 +218,10 @@ function ContributeModal({ onClose, onSubmit }: { onClose: () => void; onSubmit:
       footer={
         <div style={{ display: 'flex', gap: 8, justifyContent: 'space-between', width: '100%' }}>
           {step > 1
-            ? <button className="btn btn-secondary" onClick={() => setStep(s => s - 1)}>← Back</button>
+            ? <button className="btn btn-secondary" onClick={() => setStep(s => s - 1)}>Back</button>
             : <button className="btn btn-secondary" onClick={onClose}>Cancel</button>}
           {step < 2
-            ? <button className="btn btn-primary" onClick={() => setStep(2)} disabled={!form.company || !form.role}>Next →</button>
+            ? <button className="btn btn-primary" onClick={() => setStep(2)} disabled={!form.company || !form.role}>Next</button>
             : <button className="btn btn-primary" onClick={onSubmit} disabled={!form.summary}>Submit</button>}
         </div>
       }
@@ -272,9 +273,9 @@ function ContributeModal({ onClose, onSubmit }: { onClose: () => void; onSubmit:
           <div>
             <label className="input-label">Outcome</label>
             <select className="input" value={form.outcome} onChange={e => update('outcome', e.target.value)}>
-              <option value="selected">Selected ✅</option>
-              <option value="rejected">Rejected ❌</option>
-              <option value="waitlisted">Waitlisted ⏳</option>
+              <option value="selected">Selected</option>
+              <option value="rejected">Rejected</option>
+              <option value="waitlisted">Waitlisted</option>
             </select>
           </div>
         </div>
@@ -342,12 +343,12 @@ export default function InterviewsPage() {
     if (upvoted.has(id)) return;
     setUpvoted(prev => new Set([...prev, id]));
     setLocalExps(prev => prev.map(e => e.id === id ? { ...e, upvotes: e.upvotes + 1 } : e));
-    addToast({ type: 'success', title: 'Upvoted!' });
+    addToast({ type: 'success', title: 'Upvoted' });
   };
 
   const handleSubmitExperience = () => {
     setContributing(false);
-    addToast({ type: 'success', title: 'Experience shared!', message: 'Your interview experience has been submitted for review.' });
+    addToast({ type: 'success', title: 'Experience shared', message: 'Your interview experience has been submitted for review.' });
   };
 
   return (
@@ -365,13 +366,13 @@ export default function InterviewsPage() {
       {/* Stats bar */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 12, marginBottom: 24 }}>
         {[
-          { label: 'Total Experiences', value: localExps.length, icon: '📝' },
-          { label: 'Companies', value: new Set(localExps.map(e => e.company)).size, icon: '🏢' },
-          { label: 'Selection Rate', value: `${Math.round((localExps.filter(e => e.outcome === 'selected').length / localExps.length) * 100)}%`, icon: '✅' },
-          { label: 'Avg Upvotes', value: Math.round(localExps.reduce((s, e) => s + e.upvotes, 0) / localExps.length), icon: '👍' },
+          { label: 'Total Experiences', value: localExps.length, icon: 'file' as const },
+          { label: 'Companies', value: new Set(localExps.map(e => e.company)).size, icon: 'building' as const },
+          { label: 'Selection Rate', value: `${Math.round((localExps.filter(e => e.outcome === 'selected').length / localExps.length) * 100)}%`, icon: 'check' as const },
+          { label: 'Avg Upvotes', value: Math.round(localExps.reduce((s, e) => s + e.upvotes, 0) / localExps.length), icon: 'thumbs-up' as const },
         ].map(s => (
           <div key={s.label} className="card" style={{ padding: '14px 16px', display: 'flex', gap: 12, alignItems: 'center' }}>
-            <span style={{ fontSize: 22 }}>{s.icon}</span>
+            <AppIcon name={s.icon} size={20} color="#818cf8" />
             <div>
               <div style={{ fontSize: 20, fontWeight: 700 }}>{s.value}</div>
               <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>{s.label}</div>
@@ -398,7 +399,7 @@ export default function InterviewsPage() {
       </div>
 
       {filtered.length === 0 ? (
-        <EmptyState icon={<Building2 size={48} />} title="No experiences found" description="Try a different search or filter. Be the first to share!" />
+        <EmptyState icon={<Building2 size={48} />} title="No experiences found" description="Try a different search or filter. Be the first to share." />
       ) : (
         <div style={{ display: 'grid', gap: 14 }}>
           {filtered.map(exp => (

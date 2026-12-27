@@ -4,6 +4,7 @@ import {
   BookOpen, Code2, Trophy, Users, Lightbulb, BarChart3, ArrowRight,
   Star, CheckCircle, Zap, Target, TrendingUp, ChevronRight
 } from 'lucide-react';
+import { AppIcon } from '../components/AppIcon';
 
 const features = [
   {
@@ -188,11 +189,11 @@ export default function LandingPage() {
             {/* Content preview */}
             <div style={{ flex: 1, padding: 20, overflow: 'hidden' }}>
               <div style={{ marginBottom: 16 }}>
-                <div style={{ fontWeight: 700, fontSize: 15 }}>Good morning, Lavanya 👋</div>
+                <div style={{ fontWeight: 700, fontSize: 15 }}>Good morning, Lavanya</div>
                 <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>Your progress is moving consistently this week.</div>
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 10, marginBottom: 16 }}>
-                {[['82%', 'Academic Score', '#4f46e5'], ['18/20', 'Assignments', '#10b981'], ['74%', 'Coding Activity', '#0891b2'], ['🔥 12', 'Day Streak', '#f59e0b']].map(([val, label, color]) => (
+                {[['82%', 'Academic Score', '#4f46e5'], ['18/20', 'Assignments', '#10b981'], ['74%', 'Coding Activity', '#0891b2'], ['12', 'Day Streak', '#f59e0b']].map(([val, label, color]) => (
                   <div key={label} style={{ padding: '12px', borderRadius: 8, background: 'var(--bg-surface-elevated)', border: '1px solid var(--border-default)' }}>
                     <div style={{ fontSize: 18, fontWeight: 700, color }}>{val}</div>
                     <div style={{ fontSize: 10, color: 'var(--text-muted)', marginTop: 2 }}>{label}</div>
@@ -209,7 +210,7 @@ export default function LandingPage() {
                   </div>
                 </div>
                 <div style={{ padding: 12, borderRadius: 8, background: 'linear-gradient(135deg, rgba(79,70,229,0.08), rgba(6,182,212,0.05))', border: '1px solid rgba(79,70,229,0.2)' }}>
-                  <div style={{ fontSize: 11, fontWeight: 600, marginBottom: 6 }}>✨ AI Insight</div>
+                  <div style={{ fontSize: 11, fontWeight: 600, marginBottom: 6 }}><AppIcon name="sparkles" size={12} color="#818cf8" /> AI Insight</div>
                   <div style={{ fontSize: 11, color: 'var(--text-secondary)', lineHeight: 1.5 }}>Your coding consistency improved 18% this week. 2 assignments are approaching deadlines.</div>
                 </div>
               </div>

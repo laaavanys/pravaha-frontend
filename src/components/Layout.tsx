@@ -10,6 +10,7 @@ import { useAuthStore, useNotificationStore } from '../store';
 import type { UserRole } from '../types';
 import { notifications as mockNotifications } from '../data/mockData';
 import { useCommandPalette } from './CommandPalette';
+import { AppIcon, notificationIcons, defaultNotificationIcon } from './AppIcon';
 
 const studentNav = [
   { section: 'OVERVIEW', items: [{ icon: LayoutDashboard, label: 'Dashboard', path: '/student/dashboard' }] },
@@ -219,12 +220,6 @@ export function Navbar() {
   const roleColors: Record<string, string> = { student: '#4f46e5', faculty: '#0891b2', admin: '#7c3aed' };
   const roleColor = user ? roleColors[user.role] : '#4f46e5';
 
-  const notifTypeIcon: Record<string, string> = {
-    'assignment-deadline': '📋', 'assignment-evaluated': '✅', 'achievement': '🏆',
-    'mentor-response': '👨‍🏫', 'announcement': '📢', 'system': '⚙️', 'mentor-request': '🤝'
-  };
-
-
 
   return (
     <header className="navbar">
@@ -305,7 +300,7 @@ export function Navbar() {
                   onClick={() => setNotifOpen(false)}
                   style={{ alignItems: 'flex-start', padding: '8px 10px' }}
                 >
-                  <span style={{ fontSize: 18, flexShrink: 0 }}>{notifTypeIcon[n.type] || '🔔'}</span>
+                  <AppIcon {...(notificationIcons[n.type] ?? defaultNotificationIcon)} size={16} style={{ marginTop: 2 }} />
                   <div style={{ flex: 1 }}>
                     <div style={{ fontSize: 13, fontWeight: n.read ? 400 : 600, color: 'var(--text-primary)' }}>{n.title}</div>
                     <div style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 2 }}>{n.message}</div>

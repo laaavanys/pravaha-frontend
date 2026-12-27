@@ -1,14 +1,15 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Send, Bot, User, Sparkles, RefreshCw, Copy, ThumbsUp, ThumbsDown, Lightbulb, ChevronRight } from 'lucide-react';
 import type { ChatMessage } from '../../types';
+import { AppIcon } from '../../components/AppIcon';
 
 const SUGGESTED_PROMPTS = [
-  { icon: '📈', label: 'Academic Help', text: 'How can I improve my GPA this semester?' },
-  { icon: '💻', label: 'Coding Practice', text: 'Suggest a study plan for competitive programming' },
-  { icon: '🎯', label: 'Career Guidance', text: 'What skills should I build for a software engineering internship?' },
-  { icon: '📋', label: 'Assignment Tips', text: 'How do I write a good project report?' },
-  { icon: '🧠', label: 'Study Strategy', text: 'Best techniques to prepare for exams in 2 weeks?' },
-  { icon: '🤝', label: 'Mentor Advice', text: 'How do I make the most of my mentor sessions?' },
+  { icon: 'trending' as const, label: 'Academic Help', text: 'How can I improve my GPA this semester?' },
+  { icon: 'code' as const, label: 'Coding Practice', text: 'Suggest a study plan for competitive programming' },
+  { icon: 'target' as const, label: 'Career Guidance', text: 'What skills should I build for a software engineering internship?' },
+  { icon: 'clipboard' as const, label: 'Assignment Tips', text: 'How do I write a good project report?' },
+  { icon: 'brain' as const, label: 'Study Strategy', text: 'Best techniques to prepare for exams in 2 weeks?' },
+  { icon: 'handshake' as const, label: 'Mentor Advice', text: 'How do I make the most of my mentor sessions?' },
 ];
 
 // Simulated AI responses based on context
@@ -18,44 +19,44 @@ function getAIResponse(query: string): string {
   if (q.includes('gpa') || q.includes('grade') || q.includes('academic')) {
     return `Here are strategies to improve your GPA this semester:
 
-**📚 Study Strategies**
+**Study Strategies**
 • Use active recall instead of passive reading — test yourself regularly
 • Spaced repetition for subjects with heavy theory (DBMS, OS)
 • Form study groups for subjects you find difficult
 
-**📋 Assignment & Submission**
-• Submit assignments on time — you're currently at 90% completion rate, keep it up!
+**Assignment & Submission**
+• Submit assignments on time — you're currently at 90% completion rate
 • Participate in class discussions — it improves understanding and professor impression
 
-**🎯 Focus Areas Based on Your Profile**
+**Focus Areas Based on Your Profile**
 • Your weakest subject this semester appears to be Web Technologies (74%)
 • Spending 30–45 min extra per day on this subject could boost your grade significantly
 
-**⚠️ Disclaimer**
+**Disclaimer**
 These are AI-generated suggestions based on your platform data. Please discuss specific academic plans with your faculty mentor, Dr. Kavitha Rajan.`;
   }
 
   if (q.includes('internship') || q.includes('job') || q.includes('career') || q.includes('placement')) {
-    return `Great question! Here's a roadmap to prepare for software engineering internships:
+    return `Here's a roadmap to prepare for software engineering internships:
 
-**🛠️ Technical Skills**
+**Technical Skills**
 • **DSA**: Focus on Arrays, Trees, Graphs, Dynamic Programming (LeetCode Medium)
 • **System Design**: Learn basics — load balancers, databases, caching
 • **CS Fundamentals**: OS, DBMS, Computer Networks
 
-**📊 Based on Your Coding Activity**
+**Based on Your Coding Activity**
 • You've solved problems on Codeforces — keep the consistency (current rating: 1247)
 • Try moving to LeetCode for interview-specific practice
 • Your current WakaTime shows 12.5h/week — target 15–20h for preparation periods
 
-**🏢 Interview Timeline Suggestion**
+**Interview Timeline Suggestion**
 | Phase | Duration | Focus |
 |-------|----------|-------|
 | Foundation | 2 months | Core DSA |
 | Practice | 2 months | LeetCode 150 |
 | Mock Interviews | 1 month | Full mock rounds |
 
-**⚠️ Disclaimer**
+**Disclaimer**
 These are AI-generated suggestions. Discuss your career path with your mentor for personalized guidance.`;
   }
 
@@ -77,8 +78,8 @@ These are AI-generated suggestions. Discuss your career path with your mentor fo
 • Dynamic Programming (knapsack, LCS, coin change)
 • Practice: Codeforces Div 2 B/C level
 
-**📈 Your Current Status**
-• Rating: 1247 (Pupil) — you're close to Specialist!
+**Your Current Status**
+• Rating: 1247 (Pupil) — you're close to Specialist
 • Keep solving 1300–1500 rated problems
 • Participate in weekly Codeforces rounds
 
@@ -91,17 +92,17 @@ These are AI-generated suggestions. Discuss your career path with your mentor fo
   if (q.includes('mentor') || q.includes('mentorship') || q.includes('session')) {
     return `Here's how to maximize your mentorship sessions:
 
-**🎯 Before the Session**
+**Before the Session**
 • Prepare 3–5 specific questions you want to discuss
 • Share your progress update from the previous session
 • Identify areas where you're stuck
 
-**💬 During the Session**
+**During the Session**
 • Take notes actively
 • Ask for specific, actionable advice rather than general guidance
 • Share challenges honestly — mentors can only help with what they know
 
-**✅ After the Session**
+**After the Session**
 • Implement at least one piece of advice before the next session
 • Follow up via email if you have doubts
 • Track your progress on the goals set
@@ -114,7 +115,7 @@ You have a session with Dr. Kavitha Rajan scheduled for Nov 2nd at 2 PM. Based o
   }
 
   // Default response
-  return `I'm PRAVAHA's AI assistant, here to support your academic and professional journey! 🎓
+  return `I'm PRAVAHA's AI assistant, here to support your academic and professional journey.
 
 I can help you with:
 • **Academic guidance** — study strategies, subject tips, grade improvement
@@ -125,12 +126,12 @@ I can help you with:
 
 Your current stats show:
 - Overall Score: **82%** 
-- Streak: **🔥 12 days**
+- Streak: **12 days**
 - Leaderboard: **#3 in department**
 
 You're doing well! What specific area would you like guidance on?
 
-**⚠️ Important Disclaimer**: I provide AI-generated suggestions based on your platform data. All academic decisions should be discussed with your faculty or mentor.`;
+**Important Disclaimer**: I provide AI-generated suggestions based on your platform data. All academic decisions should be discussed with your faculty or mentor.`;
 }
 
 function TypingIndicator() {
@@ -246,13 +247,13 @@ export default function ChatbotPage() {
     {
       id: '0',
       role: 'assistant',
-      content: `Hello Lavanya! 👋 I'm PRAVAHA's AI assistant — here to support your academic and professional journey.
+      content: `Hello Lavanya. I'm PRAVAHA's AI assistant — here to support your academic and professional journey.
 
-I can see you're doing great with a 12-day streak and #3 on the leaderboard! 🔥
+I can see you're on a 12-day streak and ranked #3 on the leaderboard.
 
 What would you like help with today? You can ask me about improving grades, coding practice, career advice, or anything academic.
 
-**⚠️ Note**: I provide AI-generated suggestions based on your platform data. Always verify important decisions with your faculty or mentor.`,
+**Note**: I provide AI-generated suggestions based on your platform data. Always verify important decisions with your faculty or mentor.`,
       timestamp: new Date().toISOString(),
     }
   ]);
@@ -318,7 +319,7 @@ What would you like help with today? You can ask me about improving grades, codi
     setMessages([{
       id: '0',
       role: 'assistant',
-      content: `Chat cleared! How can I help you today, Lavanya?`,
+      content: `Chat cleared. How can I help you today, Lavanya?`,
       timestamp: new Date().toISOString(),
     }]);
   };
@@ -357,7 +358,7 @@ What would you like help with today? You can ask me about improving grades, codi
                 style={{ justifyContent: 'flex-start', gap: 8, padding: '8px 12px', textAlign: 'left' }}
                 onClick={() => sendMessage(p.text)}
               >
-                <span style={{ fontSize: 16 }}>{p.icon}</span>
+                <AppIcon name={p.icon} size={16} color="#818cf8" />
                 <div>
                   <div style={{ fontSize: 11, color: 'var(--text-muted)', fontWeight: 600 }}>{p.label}</div>
                   <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>{p.text.slice(0, 36)}...</div>
@@ -413,7 +414,7 @@ What would you like help with today? You can ask me about improving grades, codi
         </button>
       </div>
       <div style={{ fontSize: 11, color: 'var(--text-muted)', textAlign: 'center', marginTop: 8 }}>
-        ⚠️ AI-generated guidance — verify with faculty or mentor before acting on advice
+        <AppIcon name="warning" size={12} /> AI-generated guidance — verify with faculty or mentor before acting on advice
       </div>
     </div>
   );

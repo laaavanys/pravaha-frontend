@@ -3,18 +3,24 @@ import { Flame, Trophy, Star, Zap, ArrowUp, ArrowDown, Minus } from 'lucide-reac
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar } from 'recharts';
 import { PageHeader, StatCard, ChartCard, Tabs, ProgressRing, Avatar } from '../../components/UI';
 import { badges, leaderboard, xpHistory, students } from '../../data/mockData';
+import { AppIcon } from '../../components/AppIcon';
 
 const student = students[0];
 
 function BadgeCard({ badge }: { badge: typeof badges[0] }) {
   return (
     <div className={`badge-card ${badge.unlocked ? 'unlocked' : 'locked'}`}>
-      <div style={{ fontSize: 32 }}>{badge.icon}</div>
+      <div style={{
+        width: 48, height: 48, borderRadius: 12, display: 'flex', alignItems: 'center', justifyContent: 'center',
+        background: badge.color + '18', color: badge.color,
+      }}>
+        <AppIcon name={badge.icon} size={24} />
+      </div>
       <div style={{ fontWeight: 700, fontSize: 13, textAlign: 'center' }}>{badge.name}</div>
       <div style={{ fontSize: 12, color: 'var(--text-muted)', textAlign: 'center', lineHeight: 1.4 }}>{badge.description}</div>
       {badge.unlocked ? (
         <div style={{ fontSize: 11, color: '#10b981', marginTop: 4 }}>
-          ✓ Unlocked {badge.unlockedAt ? new Date(badge.unlockedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : ''}
+          <AppIcon name="check" size={12} /> Unlocked {badge.unlockedAt ? new Date(badge.unlockedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : ''}
         </div>
       ) : (
         <>
@@ -110,9 +116,9 @@ export default function GamificationPage() {
       {/* Top KPIs */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 14, marginBottom: 24 }}>
         <StatCard title="Total XP" value={student.xp.toLocaleString()} subtitle={`Level ${student.level}`} icon={<Zap size={16} />} color="primary" />
-        <StatCard title="Current Streak" value={`🔥 ${student.streak}`} subtitle="days in a row" icon={<Flame size={16} />} color="warning" />
+        <StatCard title="Current Streak" value={student.streak} subtitle="days in a row" icon={<Flame size={16} />} color="warning" />
         <StatCard title="Leaderboard" value={`#${student.leaderboardRank}`} subtitle="Department rank" icon={<Trophy size={16} />} color="success" />
-        <StatCard title="Badges Earned" value={`${unlockedBadges.length}/${badges.length}`} subtitle="Keep going!" icon={<Star size={16} />} color="primary" />
+        <StatCard title="Badges Earned" value={`${unlockedBadges.length}/${badges.length}`} subtitle="Unlocked so far" icon={<Star size={16} />} color="primary" />
       </div>
 
       <Tabs tabs={['Overview', 'Badges', 'XP History', 'Leaderboard']} active={activeTab} onChange={setActiveTab} />
@@ -125,7 +131,7 @@ export default function GamificationPage() {
 
               {/* Streak Card */}
               <div className="card" style={{ padding: 20 }}>
-                <div style={{ fontWeight: 600, fontSize: 14, marginBottom: 14 }}>🔥 Streak Tracking</div>
+                <div style={{ fontWeight: 600, fontSize: 14, marginBottom: 14 }}>Streak Tracking</div>
                 <div style={{ display: 'flex', gap: 16, alignItems: 'center', marginBottom: 16 }}>
                   <div style={{ textAlign: 'center' }}>
                     <div style={{ fontSize: 40, fontWeight: 900, color: '#f59e0b' }}>{student.streak}</div>
@@ -309,7 +315,7 @@ export default function GamificationPage() {
                         </td>
                         <td>Sem {entry.semester}</td>
                         <td style={{ fontWeight: 700, color: '#4f46e5' }}>{entry.xp.toLocaleString()}</td>
-                        <td><span style={{ color: '#f59e0b', fontWeight: 600 }}>🔥 {entry.streak}</span></td>
+                        <td><span style={{ color: '#f59e0b', fontWeight: 600 }}><AppIcon name="flame" /> {entry.streak}</span></td>
                         <td>{entry.badges}</td>
                         <td><span style={{ fontWeight: 600 }}>Lv {entry.level}</span></td>
                       </tr>

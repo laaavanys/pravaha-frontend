@@ -1,6 +1,7 @@
 import React from 'react';
 import { AlertTriangle, CheckCircle, Info, XCircle, X } from 'lucide-react';
 import { useToastStore } from '../store';
+import { AppIcon } from './AppIcon';
 
 // ===== TOAST CONTAINER =====
 export function ToastContainer() {
@@ -256,11 +257,11 @@ export function InsightCard({ text, source }: { text: string; source: string }) 
   return (
     <div className="insight-card">
       <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
-        <div style={{ fontSize: 20, flexShrink: 0 }}>✨</div>
+        <AppIcon name="sparkles" size={18} color="#818cf8" style={{ marginTop: 2 }} />
         <div>
           <p style={{ fontSize: 13.5, color: 'var(--text-primary)', lineHeight: 1.6, margin: 0 }}>{text}</p>
           <p style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 6, margin: '6px 0 0' }}>
-            🤖 {source} — Review with your faculty or mentor before acting on this.
+            {source} — Review with your faculty or mentor before acting on this.
           </p>
         </div>
       </div>

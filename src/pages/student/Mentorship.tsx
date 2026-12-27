@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Search, Calendar, Mail, Star, Filter, Users } from 'lucide-react';
 import { PageHeader, StatCard, Tabs, Avatar, EmptyState } from '../../components/UI';
 import { mentors, mentoringSessions } from '../../data/mockData';
+import { AppIcon } from '../../components/AppIcon';
 
 export default function MentorshipPage() {
   const [activeTab, setActiveTab] = useState('My Mentor');
@@ -86,7 +87,7 @@ export default function MentorshipPage() {
                 <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                   {myMentor.careerPaths.map(path => (
                     <div key={path} style={{ padding: '8px 14px', borderRadius: 8, background: 'var(--bg-surface-elevated)', border: '1px solid var(--border-default)', fontSize: 13, fontWeight: 500 }}>
-                      🎯 {path}
+                      {path}
                     </div>
                   ))}
                 </div>
@@ -98,7 +99,7 @@ export default function MentorshipPage() {
               {/* Upcoming Session */}
               {upcomingSession && (
                 <div style={{ padding: 20, borderRadius: 12, background: 'rgba(79,70,229,0.08)', border: '1px solid rgba(79,70,229,0.2)' }}>
-                  <div style={{ fontWeight: 600, fontSize: 14, color: '#818cf8', marginBottom: 12 }}>📅 Upcoming Session</div>
+                  <div style={{ fontWeight: 600, fontSize: 14, color: '#818cf8', marginBottom: 12 }}>Upcoming Session</div>
                   <div style={{ fontSize: 15, fontWeight: 700, marginBottom: 4 }}>
                     {new Date(upcomingSession.scheduledAt).toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' })}
                   </div>
@@ -110,7 +111,7 @@ export default function MentorshipPage() {
                   </div>
                   {upcomingSession.notes && (
                     <div style={{ fontSize: 13, color: 'var(--text-secondary)', padding: '8px 12px', borderRadius: 8, background: 'rgba(0,0,0,0.05)' }}>
-                      💬 {upcomingSession.notes}
+                      <AppIcon name="message" /> {upcomingSession.notes}
                     </div>
                   )}
                   <button className="btn btn-primary btn-sm" style={{ marginTop: 12, width: '100%', justifyContent: 'center' }}>
@@ -189,7 +190,7 @@ export default function MentorshipPage() {
                   </div>
 
                   <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 12 }}>
-                    📅 {mentor.availability}
+                    <AppIcon name="calendar" size={12} /> {mentor.availability}
                   </div>
 
                   <div style={{ display: 'flex', gap: 8 }}>

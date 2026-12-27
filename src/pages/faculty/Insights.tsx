@@ -3,6 +3,7 @@ import { AlertTriangle, TrendingDown, TrendingUp, Lightbulb, ChevronDown, Chevro
 import { PageHeader, StatCard, ChartCard, InsightCard, SupportStatusBadge, Avatar, Tabs } from '../../components/UI';
 import { students, weeklyActivityData } from '../../data/mockData';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, ScatterChart, Scatter, Line, LineChart } from 'recharts';
+import { AppIcon } from '../../components/AppIcon';
 
 const myStudents = students;
 
@@ -53,10 +54,10 @@ function InsightRow({ item }: { item: typeof supportIndicators[0] }) {
             ))}
           </div>
           <div style={{ marginTop: 10, padding: '10px 12px', borderRadius: 8, background: 'rgba(79,70,229,0.06)', border: '1px solid rgba(79,70,229,0.15)', fontSize: 12, color: 'var(--text-secondary)' }}>
-            💡 <strong>AI Suggestion:</strong> Schedule a check-in session with {s.name.split(' ')[0]} to understand blockers.
+            <AppIcon name="lightbulb" color="#818cf8" /> <strong>AI Suggestion:</strong> Schedule a check-in session with {s.name.split(' ')[0]} to understand blockers.
             Focus on {(item.indicators as any[])[0]?.type} improvement.
             <span style={{ color: 'var(--text-muted)', fontSize: 11, display: 'block', marginTop: 4 }}>
-              ⚠️ AI-generated — verify with student context before acting.
+              <AppIcon name="warning" size={12} /> AI-generated — verify with student context before acting.
             </span>
           </div>
         </div>
@@ -118,7 +119,7 @@ export default function FacultyInsights() {
           <div>
             {supportIndicators.length === 0 ? (
               <div style={{ padding: '32px', textAlign: 'center', color: 'var(--text-muted)' }}>
-                🎉 No students currently flagged — your class is doing well!
+                No students are currently flagged.
               </div>
             ) : (
               <>
@@ -134,7 +135,7 @@ export default function FacultyInsights() {
         {activeTab === 'AI Insights' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             <div style={{ padding: '12px 14px', borderRadius: 8, background: 'rgba(79,70,229,0.08)', border: '1px solid rgba(79,70,229,0.2)', fontSize: 13, color: 'var(--text-secondary)', marginBottom: 4 }}>
-              ⚠️ <strong>Disclaimer:</strong> These insights are AI-generated based on platform activity data. They are not definitive diagnoses. Please use your professional judgment and direct student interaction before making decisions.
+              <AppIcon name="warning" color="#f59e0b" /> <strong>Disclaimer:</strong> These insights are AI-generated based on platform activity data. They are not definitive diagnoses. Please use your professional judgment and direct student interaction before making decisions.
             </div>
             {aiInsights.map((insight, i) => (
               <InsightCard key={i} text={insight.text} source={insight.source} />

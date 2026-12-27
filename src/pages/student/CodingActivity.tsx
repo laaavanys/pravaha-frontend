@@ -19,7 +19,7 @@ function IntegrationCard({ name, icon, connected, username, lastSynced, color, c
     setSyncing(true);
     await new Promise(r => setTimeout(r, 1500));
     setSyncing(false);
-    addToast({ type: 'success', title: `${name} synced!` });
+    addToast({ type: 'success', title: `${name} synced` });
   };
 
   return (
