@@ -104,7 +104,7 @@ function PravahaLogo({ collapsed }: { collapsed: boolean }) {
         <span style={{ color: '#fff', fontWeight: 800, fontSize: 14 }}>P</span>
       </div>
       {!collapsed && (
-        <div>
+        <div className="sidebar-logo-text">
           <div style={{ color: '#f1f5f9', fontWeight: 700, fontSize: 16, letterSpacing: '-0.3px' }}>
             PRAVAHA
           </div>
@@ -121,7 +121,8 @@ export function Sidebar() {
   const { user, sidebarCollapsed, mobileSidebarOpen, toggleSidebar, toggleMobileSidebar } = useAuthStore();
   const location = useLocation();
   const nav = user ? navByRole[user.role] : studentNav;
-  const collapsed = sidebarCollapsed;
+  // The mobile drawer always shows full labels, even if collapsed on desktop
+  const collapsed = sidebarCollapsed && !mobileSidebarOpen;
 
   return (
     <>
@@ -168,6 +169,7 @@ export function Sidebar() {
 
         {/* Collapse toggle (desktop only) */}
         <div
+          className="sidebar-footer"
           style={{
             padding: '12px 8px', borderTop: '1px solid rgba(255,255,255,0.06)',
             display: 'flex', justifyContent: collapsed ? 'center' : 'flex-end',

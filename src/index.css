@@ -317,9 +317,9 @@ tbody tr:hover { background: var(--bg-surface-elevated); }
   background: var(--sidebar-bg);
   display: flex;
   flex-direction: column;
-  position: fixed;
-  left: 0;
-  top: 0;
+  /* In the flex flow, so page content always starts where the sidebar ends */
+  position: relative;
+  flex-shrink: 0;
   z-index: 100;
   border-right: 1px solid rgba(255,255,255,0.05);
   transition: transform 0.3s cubic-bezier(0.4,0,0.2,1), width 0.3s ease;
@@ -327,6 +327,8 @@ tbody tr:hover { background: var(--bg-surface-elevated); }
 }
 
 .sidebar.collapsed { width: 60px; }
+.sidebar.collapsed .sidebar-logo { padding: 20px 0 16px; justify-content: center; }
+.sidebar.collapsed .sidebar-item { padding: 8px 0; justify-content: center; }
 
 .sidebar-logo {
   padding: 20px 20px 16px;
@@ -380,17 +382,6 @@ tbody tr:hover { background: var(--bg-surface-elevated); }
   width: 16px;
   height: 16px;
 }
-
-/* ===== MAIN CONTENT ===== */
-.main-content {
-  margin-left: var(--sidebar-width);
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  transition: margin-left 0.3s ease;
-}
-
-.main-content.sidebar-collapsed { margin-left: 60px; }
 
 /* ===== NAVBAR ===== */
 .navbar {
@@ -685,18 +676,29 @@ tbody tr:hover { background: var(--bg-surface-elevated); }
 }
 
 /* ===== RESPONSIVE ===== */
-@media (max-width: 1024px) {
+/* Tablet: icon-only rail */
+@media (min-width: 769px) and (max-width: 1024px) {
   :root { --sidebar-width: 60px; }
-  .sidebar-section-label, .sidebar-item span { display: none; }
+  .sidebar-section-label, .sidebar-item span, .sidebar-logo-text { display: none; }
+  .sidebar-logo { padding: 20px 0 16px; justify-content: center; }
+  .sidebar-item { padding: 8px 0; justify-content: center; }
+}
+
+/* The collapse toggle only has an effect on desktop widths */
+@media (max-width: 1024px) {
+  .sidebar-footer { display: none !important; }
 }
 
 @media (max-width: 768px) {
+  /* Mobile: off-canvas drawer that opens over the page */
   .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
     transform: translateX(-100%);
     width: 240px !important;
   }
   .sidebar.mobile-open { transform: translateX(0); }
-  .main-content { margin-left: 0 !important; }
   .page-content { padding: 16px; }
   .activity-grid { grid-template-columns: repeat(26, 10px); }
 }

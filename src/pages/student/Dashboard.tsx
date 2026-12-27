@@ -27,9 +27,9 @@ function StreakVisualization({ streak }: { streak: number }) {
   return (
     <div style={{ display: 'flex', gap: 4, alignItems: 'flex-end' }}>
       {days.map((day, i) => (
-        <div key={i} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 3 }}>
+        <div key={i} style={{ flex: '1 1 0', minWidth: 0, maxWidth: 20, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 3 }}>
           <div style={{
-            width: 20, height: day.active ? 28 : 12,
+            width: '100%', height: day.active ? 28 : 12,
             borderRadius: 3,
             background: day.active
               ? `linear-gradient(180deg, #f97316, #f59e0b)`
