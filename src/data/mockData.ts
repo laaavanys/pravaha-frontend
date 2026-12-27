@@ -10,7 +10,7 @@ export const students: Student[] = [
     id: 's1', name: 'Lavanya Sharma', email: 'lavanya.sharma@college.edu',
     rollNumber: 'CS2021001', department: 'Computer Science', semester: 6, year: 3,
     initials: 'LS', phone: '+91 9876543210', githubUsername: 'lavanya-dev',
-    codeforcesHandle: 'lavanya_cf', wakatimeUsername: 'lavanya',
+    codeforcesHandle: 'lavanya_cf',
     mentor: 'm1', enrolledDate: '2021-08-01',
     overallScore: 82, assignmentCompletion: 90, codingActivity: 74, streak: 12,
     xp: 4250, level: 8, leaderboardRank: 3, supportStatus: 'good', engagementScore: 85
@@ -211,29 +211,14 @@ export const codingActivityData: CodingActivity = {
       { name: '1848A - Vika and Her Students', difficulty: '1000', result: 'AC', date: '2024-10-24' },
     ]
   },
-  wakatime: {
-    connected: true, username: 'lavanya', lastSynced: '2024-10-28T10:00:00',
-    totalHours: 412, weeklyHours: 18.5,
-    languages: [
-      { name: 'Python', percent: 38, hours: 156 },
-      { name: 'TypeScript', percent: 25, hours: 103 },
-      { name: 'Java', percent: 18, hours: 74 },
-      { name: 'C++', percent: 12, hours: 49 },
-      { name: 'Other', percent: 7, hours: 29 },
-    ],
-    dailyActivity: Array.from({ length: 14 }, (_, i) => ({
-      date: new Date(Date.now() - (13 - i) * 86400000).toISOString().split('T')[0],
-      seconds: Math.floor(Math.random() * 14400) + 3600
-    }))
-  },
   weeklyActivity: [
-    { day: 'Mon', commits: 4, problems: 3, hours: 2.5 },
-    { day: 'Tue', commits: 2, problems: 5, hours: 3.2 },
-    { day: 'Wed', commits: 6, problems: 2, hours: 4.1 },
-    { day: 'Thu', commits: 3, problems: 4, hours: 2.8 },
-    { day: 'Fri', commits: 8, problems: 6, hours: 5.0 },
-    { day: 'Sat', commits: 5, problems: 7, hours: 3.5 },
-    { day: 'Sun', commits: 1, problems: 3, hours: 1.8 },
+    { day: 'Mon', commits: 4, problems: 3 },
+    { day: 'Tue', commits: 2, problems: 5 },
+    { day: 'Wed', commits: 6, problems: 2 },
+    { day: 'Thu', commits: 3, problems: 4 },
+    { day: 'Fri', commits: 8, problems: 6 },
+    { day: 'Sat', commits: 5, problems: 7 },
+    { day: 'Sun', commits: 1, problems: 3 },
   ]
 };
 
@@ -453,7 +438,7 @@ export const notifications: Notification[] = [
   {
     id: 'n6', type: 'system', read: true,
     title: 'Profile Incomplete',
-    message: 'Connect your WakaTime account to track coding hours.',
+    message: 'Review your profile and add any missing details.',
     createdAt: '2024-10-23T08:00:00', actionUrl: '/student/coding'
   },
 ];

@@ -227,7 +227,6 @@ export default function StudentDashboard() {
                 ['repos', codingActivityData.github.repos, '#4f46e5'],
                 ['commits', codingActivityData.github.commits, '#0891b2'],
                 ['problems solved', codingActivityData.codeforces.problemsSolved, '#10b981'],
-                ['coding hrs', Math.round(codingActivityData.wakatime.totalHours), '#f59e0b'],
               ].map(([label, val, color]) => (
                 <div key={String(label)}>
                   <div style={{ fontSize: 18, fontWeight: 700, color: color as string }}>{val}</div>

@@ -47,7 +47,6 @@ These are AI-generated suggestions based on your platform data. Please discuss s
 **Based on Your Coding Activity**
 • You've solved problems on Codeforces — keep the consistency (current rating: 1247)
 • Try moving to LeetCode for interview-specific practice
-• Your current WakaTime shows 12.5h/week — target 15–20h for preparation periods
 
 **Interview Timeline Suggestion**
 | Phase | Duration | Focus |

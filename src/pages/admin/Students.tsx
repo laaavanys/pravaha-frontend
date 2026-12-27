@@ -41,7 +41,6 @@ function StudentDetailModal({ student, onClose }: { student: typeof students[0];
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             {student.githubUsername && <span className="badge badge-success">GitHub: @{student.githubUsername}</span>}
             {student.codeforcesHandle && <span className="badge badge-info">CF: @{student.codeforcesHandle}</span>}
-            {student.wakatimeUsername && <span className="badge badge-neutral">WakaTime: @{student.wakatimeUsername}</span>}
             {!student.githubUsername && !student.codeforcesHandle && <span className="badge badge-neutral">No integrations</span>}
           </div>
         </div>

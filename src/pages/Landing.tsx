@@ -13,7 +13,7 @@ const features = [
   },
   {
     icon: Code2, title: 'Coding Activity', color: '#0891b2',
-    description: 'Connect GitHub, Codeforces, and WakaTime to view coding activity indicators transparently.'
+    description: 'Connect GitHub and Codeforces to view coding activity indicators transparently.'
   },
   {
     icon: Users, title: 'Mentorship', color: '#10b981',

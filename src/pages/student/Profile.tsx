@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, Edit2, Save, X, GitBranch, Code2, Clock, Phone, Mail, GraduationCap, MapPin } from 'lucide-react';
+import { Check, Edit2, Save, X, GitBranch, Code2, Phone, Mail, GraduationCap, MapPin } from 'lucide-react';
 import { PageHeader, Avatar, ProgressRing, Badge } from '../../components/UI';
 import { students, semesters, badges } from '../../data/mockData';
 import { useToastStore } from '../../store';
@@ -14,7 +14,6 @@ export default function StudentProfile() {
     phone: student.phone || '',
     githubUsername: student.githubUsername || '',
     codeforcesHandle: student.codeforcesHandle || '',
-    wakatimeUsername: student.wakatimeUsername || '',
     bio: 'Passionate CS student with a love for algorithms and open source.',
   });
 
@@ -172,7 +171,6 @@ export default function StudentProfile() {
             {[
               { label: 'GitHub Username', field: 'githubUsername' as const, icon: <GitBranch size={15} />, prefix: 'github.com/', placeholder: 'your-github-username', color: '#f1f5f9' },
               { label: 'Codeforces Handle', field: 'codeforcesHandle' as const, icon: <Code2 size={15} />, prefix: 'codeforces.com/profile/', placeholder: 'your-cf-handle', color: '#818cf8' },
-              { label: 'WakaTime Username', field: 'wakatimeUsername' as const, icon: <Clock size={15} />, prefix: 'wakatime.com/@', placeholder: 'your-wakatime-username', color: '#f59e0b' },
             ].map(int => (
               <div key={int.field} style={{ marginBottom: 14 }}>
                 <div style={{ fontSize: 11, color: 'var(--text-muted)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: 4, display: 'flex', alignItems: 'center', gap: 6 }}>

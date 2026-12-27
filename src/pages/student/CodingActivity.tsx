@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { RefreshCw, CheckCircle, XCircle, Link2, AlertCircle, Code, GitBranch, Clock } from 'lucide-react';
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip,
-  ResponsiveContainer, AreaChart, Area
+  ResponsiveContainer
 } from 'recharts';
 import { PageHeader, StatCard, ChartCard, Tabs } from '../../components/UI';
 import { codingActivityData } from '../../data/mockData';
@@ -80,13 +80,8 @@ const CustomTooltip = ({ active, payload, label }: any) => {
 };
 
 export default function CodingActivityPage() {
-  const { github, codeforces, wakatime, weeklyActivity } = codingActivityData;
+  const { github, codeforces, weeklyActivity } = codingActivityData;
   const [activeTab, setActiveTab] = useState('Overview');
-
-  const wakatimeDailyData = wakatime.dailyActivity.map(d => ({
-    date: new Date(d.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }),
-    hours: +(d.seconds / 3600).toFixed(1),
-  }));
 
   return (
     <div className="page-content animate-fade">
@@ -103,7 +98,7 @@ export default function CodingActivityPage() {
       }}>
         <AlertCircle size={16} style={{ color: '#818cf8', flexShrink: 0, marginTop: 1 }} />
         <p style={{ fontSize: 13, color: 'var(--text-secondary)', margin: 0, lineHeight: 1.6 }}>
-          <strong style={{ color: 'var(--text-primary)' }}>Activity Indicators:</strong> These metrics represent activity collected from external platforms (GitHub, Codeforces, WakaTime) and are <em>not</em> direct measures of programming competence. They serve as supportive context for your growth journey.
+          <strong style={{ color: 'var(--text-primary)' }}>Activity Indicators:</strong> These metrics represent activity collected from external platforms (GitHub, Codeforces) and are <em>not</em> direct measures of programming competence. They serve as supportive context for your growth journey.
         </p>
       </div>
 
@@ -111,16 +106,15 @@ export default function CodingActivityPage() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 14, marginBottom: 24 }}>
         <StatCard title="GitHub Commits" value={github.commits} subtitle="All repositories" icon={<GitBranch size={16} />} color="primary" />
         <StatCard title="Problems Solved" value={codeforces.problemsSolved} subtitle="Codeforces" icon={<Code size={16} />} color="success" />
-        <StatCard title="Coding Hours" value={`${wakatime.totalHours}h`} subtitle="WakaTime total" icon={<Clock size={16} />} color="primary" />
         <StatCard title="CF Rating" value={codeforces.rating} subtitle={codeforces.rank} icon={<Code size={16} />} color="warning" />
       </div>
 
-      <Tabs tabs={['Overview', 'GitHub', 'Codeforces', 'WakaTime']} active={activeTab} onChange={setActiveTab} />
+      <Tabs tabs={['Overview', 'GitHub', 'Codeforces']} active={activeTab} onChange={setActiveTab} />
       <div style={{ marginTop: 20 }}>
 
         {activeTab === 'Overview' && (
           <div style={{ display: 'grid', gap: 16 }}>
-            <ChartCard title="Weekly Activity" subtitle="Commits, problems & coding hours by day">
+            <ChartCard title="Weekly Activity" subtitle="Commits and problems solved by day">
               <ResponsiveContainer width="100%" height={220}>
                 <BarChart data={weeklyActivity}>
                   <CartesianGrid strokeDasharray="3 3" stroke="var(--border-subtle)" />
@@ -129,7 +123,6 @@ export default function CodingActivityPage() {
                   <Tooltip content={<CustomTooltip />} />
                   <Bar dataKey="commits" name="Commits" fill="#4f46e5" radius={[3, 3, 0, 0]} />
                   <Bar dataKey="problems" name="Problems" fill="#10b981" radius={[3, 3, 0, 0]} />
-                  <Bar dataKey="hours" name="Hours" fill="#f59e0b" radius={[3, 3, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </ChartCard>
@@ -166,24 +159,6 @@ export default function CodingActivityPage() {
                   {[['Rating', codeforces.rating], ['Problems', codeforces.problemsSolved], ['Contests', codeforces.contestsParticipated], ['Rank', codeforces.rank]].map(([k, v]) => (
                     <div key={String(k)}>
                       <div style={{ fontSize: 18, fontWeight: 700, color: '#8b5cf6' }}>{v}</div>
-                      <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>{k}</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="card" style={{ padding: 18 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
-                  <div style={{ padding: 8, borderRadius: 8, background: '#422006' }}>
-                    <Clock size={16} style={{ color: '#f59e0b' }} />
-                  </div>
-                  <span style={{ fontWeight: 600 }}>WakaTime</span>
-                  <span className="badge badge-success">Connected</span>
-                </div>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-                  {[['Total Hours', wakatime.totalHours + 'h'], ['This Week', wakatime.weeklyHours + 'h'], ['Top Lang', wakatime.languages[0].name], ['Coverage', '14 days']].map(([k, v]) => (
-                    <div key={String(k)}>
-                      <div style={{ fontSize: 18, fontWeight: 700, color: '#f59e0b' }}>{v}</div>
                       <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>{k}</div>
                     </div>
                   ))}
@@ -243,45 +218,6 @@ export default function CodingActivityPage() {
                   ))}
                 </tbody>
               </table>
-            </div>
-          </IntegrationCard>
-        )}
-
-        {activeTab === 'WakaTime' && (
-          <IntegrationCard name="WakaTime" icon={<Clock size={20} />} connected={wakatime.connected} username={wakatime.username} lastSynced={wakatime.lastSynced} color="#f59e0b">
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 16 }}>
-              <div>
-                <div style={{ fontWeight: 600, fontSize: 13, marginBottom: 10 }}>Daily Activity (14 days)</div>
-                <ResponsiveContainer width="100%" height={150}>
-                  <AreaChart data={wakatimeDailyData}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="var(--border-subtle)" />
-                    <XAxis dataKey="date" tick={{ fontSize: 10, fill: 'var(--text-muted)' }} />
-                    <YAxis tick={{ fontSize: 10, fill: 'var(--text-muted)' }} />
-                    <Tooltip content={<CustomTooltip />} />
-                    <defs>
-                      <linearGradient id="wakGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#f59e0b" stopOpacity={0.2} />
-                        <stop offset="95%" stopColor="#f59e0b" stopOpacity={0} />
-                      </linearGradient>
-                    </defs>
-                    <Area type="monotone" dataKey="hours" name="Hours" stroke="#f59e0b" fill="url(#wakGrad)" strokeWidth={2} dot={false} />
-                  </AreaChart>
-                </ResponsiveContainer>
-              </div>
-              <div>
-                <div style={{ fontWeight: 600, fontSize: 13, marginBottom: 10 }}>Language Breakdown</div>
-                {wakatime.languages.map(lang => (
-                  <div key={lang.name} style={{ marginBottom: 10 }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, marginBottom: 4 }}>
-                      <span style={{ fontWeight: 500 }}>{lang.name}</span>
-                      <span style={{ color: 'var(--text-muted)' }}>{lang.percent}% · {lang.hours}h</span>
-                    </div>
-                    <div className="progress-bar">
-                      <div className="progress-fill" style={{ width: `${lang.percent}%`, background: '#f59e0b' }} />
-                    </div>
-                  </div>
-                ))}
-              </div>
             </div>
           </IntegrationCard>
         )}

@@ -31,7 +31,6 @@ export interface Student {
   phone?: string;
   githubUsername?: string;
   codeforcesHandle?: string;
-  wakatimeUsername?: string;
   mentor?: string;
   enrolledDate: string;
   overallScore: number;
@@ -139,22 +138,11 @@ export interface CodeforcesActivity {
   recentProblems: { name: string; difficulty: string; result: string; date: string }[];
 }
 
-export interface WakaTimeActivity {
-  connected: boolean;
-  username?: string;
-  lastSynced?: string;
-  totalHours: number;
-  weeklyHours: number;
-  languages: { name: string; percent: number; hours: number }[];
-  dailyActivity: { date: string; seconds: number }[];
-}
-
 export interface CodingActivity {
   studentId: string;
   github: GitHubActivity;
   codeforces: CodeforcesActivity;
-  wakatime: WakaTimeActivity;
-  weeklyActivity: { day: string; commits: number; problems: number; hours: number }[];
+  weeklyActivity: { day: string; commits: number; problems: number }[];
 }
 
 // Gamification Types
